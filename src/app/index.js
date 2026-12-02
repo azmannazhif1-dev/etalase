@@ -1,25 +1,28 @@
-import { StyleSheet, Text, View } from "react-native";
 import KartuProduk from "@/components/KartuProduk";
 import { WARNA } from "@/constants/warna";
 import { DAFTAR_PRODUK } from "@/data/produk";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 export default function Beranda() {
   return (
-    <View style={styles.layar}>
+    <ScrollView style={styles.layar} contentContainerStyle={styles.isi}>
       <Text style={styles.sapaan}>Halo, selamat datang di halaman etalase👋</Text>
       <Text style={styles.judul}>Temukan barang favoritmu di sini!</Text>
 
       <View style={styles.grid}>
-        <KartuProduk produk={DAFTAR_PRODUK[0]} />
-        <KartuProduk produk={DAFTAR_PRODUK[1]} />
+        {DAFTAR_PRODUK.map((produk) => (
+          <KartuProduk key={produk.id} produk={produk} />
+        ))}
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   layar: {
     flex: 1,
+  },
+  isi: {
     padding: 16,
   },
   sapaan: {
