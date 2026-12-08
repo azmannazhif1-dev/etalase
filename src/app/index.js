@@ -24,12 +24,14 @@ export default function Beranda() {
         <View style={styles.kotakCari}>
           <Ionicons name="search" size={20} color={WARNA.teksRedup} />
           <TextInput style={styles.inputCari} placeholder="Cari produk..." placeholderTextColor={WARNA.teksRedup} value={kataKunci} onChangeText={setKataKunci} />
-          {kataKunci !== "" && <Pressable onPress={() => setKataKunci("")} hitSlop={8}></Pressable>}
-
-          <Ionicons name="close-circle" size={20} color={WARNA.teksRedup} />
+          {kataKunci !== "" && (
+            <Pressable onPress={() => setKataKunci("")} hitSlop={8}>
+              <Ionicons name="close-circle" size={20} color={WARNA.teksRedup} />
+            </Pressable>
+          )}
         </View>
+        <Text style={styles.jumlah}>{produkTampil.length} produk ditemukan</Text>
       </View>
-
       <FlatList
         data={produkTampil}
         keyExtractor={(produk) => produk.id.toString()}
@@ -37,6 +39,13 @@ export default function Beranda() {
         columnWrapperStyle={styles.barisKolom}
         contentContainerStyle={styles.isiDaftar}
         renderItem={({ item }) => <KartuProduk produk={item} favorit={favorit.includes(item.id)} onTekanFavorit={() => ubahFavorit(item.id)} />}
+        ListEmptyComponent={
+          <View style={styles.kosong}>
+            <Ionicons name="search-outline" size={56} color={WARNA.garis} />
+            <Text style={styles.judulKosong}>Produk tidak ditemukan</Text>
+            <Text style={styles.teksKosong}>Coba kata kunci lain, misalnya "watch" atau "apple".</Text>
+          </View>
+        }
       />
     </View>
   );
@@ -78,10 +87,33 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: WARNA.teks,
   },
+  jumlah: {
+    fontSize: 13,
+    color: WARNA.teksRedup,
+    marginTop: 12,
+    marginBottom: 12,
+  },
   isiDaftar: {
     paddingHorizontal: 16,
   },
   barisKolom: {
     justifyContent: "space-between",
+  },
+  kosong: {
+    alignItems: "center",
+    paddingTop: 48,
+    paddingHorizontal: 32,
+  },
+  judulKosong: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: WARNA.teks,
+    marginTop: 12,
+  },
+  teksKosong: {
+    fontSize: 14,
+    color: WARNA.teksRedup,
+    textAlign: "center",
+    marginTop: 4,
   },
 });
