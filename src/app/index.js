@@ -1,20 +1,34 @@
 import KartuProduk from "@/components/KartuProduk";
 import { WARNA } from "@/constants/warna";
 import { DAFTAR_PRODUK } from "@/data/produk";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
 
 export default function Beranda() {
+  const [favorit, setFavorit] = useState([]);
+  function ubahFavorit(id) {
+    if (favorit.includes(id)) {
+      setFavorit(favorit.filter((idFavorit) => idFavorit !== id));
+    } else {
+      setFavorit([...favorit, id]);
+    }
+  }
   return (
-    <ScrollView style={styles.layar} contentContainerStyle={styles.isi}>
-      <Text style={styles.sapaan}>Halo, selamat datang di halaman etalase👋</Text>
-      <Text style={styles.judul}>Temukan barang favoritmu di sini!</Text>
-
-      <View style={styles.grid}>
-        {DAFTAR_PRODUK.map((produk) => (
-          <KartuProduk key={produk.id} produk={produk} />
-        ))}
+    <View style={styles.layar}>
+      <View style={styles.kepala}>
+        <Text style={styles.sapaan}>Halo, selamat datang 👋</Text>
+        <Text style={styles.judul}>Temukan produk favoritmu</Text>
       </View>
-    </ScrollView>
+
+      <FlatList
+        data={DAFTAR_PRODUK}
+        keyExtractor={(produk) => produk.id.toString()}
+        numColumns={2}
+        columnWrapperStyle={styles.barisKolom}
+        contentContainerStyle={styles.isiDaftar}
+        renderItem={({ item }) => <KartuProduk produk={item} favorit={favorit.includes(item.id)} onTekanFavorit={() => ubahFavorit(item.id)} />}
+      />
+    </View>
   );
 }
 
@@ -22,8 +36,9 @@ const styles = StyleSheet.create({
   layar: {
     flex: 1,
   },
-  isi: {
-    padding: 16,
+  kepala: {
+    paddingHorizontal: 16,
+    paddingTop: 16,
   },
   sapaan: {
     fontSize: 14,
@@ -36,9 +51,10 @@ const styles = StyleSheet.create({
     marginTop: 4,
     marginBottom: 16,
   },
-  grid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+  isiDaftar: {
+    paddingHorizontal: 16,
+  },
+  barisKolom: {
     justifyContent: "space-between",
   },
 });
