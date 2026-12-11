@@ -1,11 +1,13 @@
 import KartuProduk from "@/components/KartuProduk";
 import { WARNA } from "@/constants/warna";
+import { useRouter } from "expo-router";
 import { DAFTAR_PRODUK } from "@/data/produk";
 import { FlatList, Pressable, StyleSheet, TextInput, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
 
 export default function Beranda() {
+  const router = useRouter();
   const [favorit, setFavorit] = useState([]);
   const [kataKunci, setKataKunci] = useState("");
   function ubahFavorit(id) {
@@ -38,7 +40,7 @@ export default function Beranda() {
         numColumns={2}
         columnWrapperStyle={styles.barisKolom}
         contentContainerStyle={styles.isiDaftar}
-        renderItem={({ item }) => <KartuProduk produk={item} favorit={favorit.includes(item.id)} onTekanFavorit={() => ubahFavorit(item.id)} />}
+        renderItem={({ item }) => <KartuProduk produk={item} favorit={favorit.includes(item.id)} onTekan={() => router.push(`/produk/${item.id}`)} onTekanFavorit={() => ubahFavorit(item.id)} />}
         ListEmptyComponent={
           <View style={styles.kosong}>
             <Ionicons name="search-outline" size={56} color={WARNA.garis} />
