@@ -3,7 +3,6 @@ import KartuProduk from "@/components/KartuProduk";
 import { LayarError, LayarMemuat } from "@/components/LayarStatus";
 import { WARNA } from "@/constants/warna";
 import { useRouter } from "expo-router";
-import { DAFTAR_PRODUK } from "@/data/produk";
 import { FlatList, Pressable, StyleSheet, TextInput, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { ambilDaftarProduk } from "@/lib/api";
